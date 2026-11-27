@@ -9,7 +9,7 @@ export default async function LostPetGalleryPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
   const searchAndFilterValues = await searchParams;
-  const sortByValue = searchAndFilterValues.sortBy;
+  const sortByValue = searchAndFilterValues.sortBy as string;
   const statusValue = searchAndFilterValues.status as string;
 
   // Get posts that match the search and filter conditions
@@ -39,7 +39,8 @@ export default async function LostPetGalleryPage({
               id={post.id}
               createdAt={post.createdAt}
               lastModifiedAt={post.lastModifiedAt}
-              pet={post.pet} />}
+              pet={post.pet}
+              sortBy={sortByValue} />}
           </div>
         ))}
       </div>

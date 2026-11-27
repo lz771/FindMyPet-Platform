@@ -3,11 +3,13 @@ import { Badge } from "../ui/badge";
 import { buttonVariants } from "../ui/button";
 import Link from "next/link";
 import { Sex, Species, Status } from "@/generated/prisma/enums";
+import { convertTime } from "@/lib/shared/utils";
 
 export interface Post {
     id: number;
     createdAt: Date;
     lastModifiedAt: Date;
+    sortBy: string;
     pet: {
         id: number;
         name: string;
@@ -29,36 +31,13 @@ export interface Post {
     } | null;
 }
 
-// Convert time into "just now" or "minutes/hours/days/months/years ago", based on the current time
-const convertTime = (date: Date) => {
-    const currentDateTime = new Date();
-
-    const sec = Math.floor((currentDateTime.getTime() - date.getTime()) / 1000);
-    if (sec < 60) return "just now";
-
-    const min = Math.floor(sec / 60)
-    if (min < 60) return `${min} minute${min == 1 ? "" : "s"} ago`;
-
-    const hr = Math.floor(min / 60);
-    if (hr < 24) return `${hr} hour${hr == 1 ? "" : "s"} ago`;
-
-    const days = Math.floor(hr / 24);
-    if (days < 30) return `${days} day${days == 1 ? "" : "s"} ago`;
-
-    const months = Math.floor(days / 30);
-    if (months < 12) return `${months} month${months == 1 ? "" : "s"} ago`;
-
-    const yr = Math.floor(months / 12);
-    return `${yr} year${yr == 1 ? "" : "s"} ago`
-}
-
 // A reusable post card for displaying post 
-export default function PostCard({ id, createdAt, lastModifiedAt, pet }: Post) {
+export default function PostCard({ id, createdAt, lastModifiedAt, pet, sortBy }: Post) {
     return (
         <div className="w-full max-w-lg mx-auto flex flex-row bg-white rounded-md shadow-lg text-base text-nowrap">
             <div className="relative h-70 w-1/2 shrink-0 rounded-l-md rounded-tr-none bg-gray-200">
                 <Image
-                    src={pet?.image?.imgUrl ?? ""}
+                    src={pet?.image?.imgUrl ?? "https://res.cloudinary.com/l0ozosb1/image/upload/v1789613502/no_image.avif"}
                     width={500}
                     height={500}
                     style={{ objectFit: "fill" }}
@@ -79,8 +58,11 @@ export default function PostCard({ id, createdAt, lastModifiedAt, pet }: Post) {
                 <div className=" text-gray-600 space-y-3 pt-3 border-t">
                     <p>{pet?.sex} {pet?.species}</p>
                     <p>📍 {pet?.location.city}, {pet?.location.state} {pet?.location.zipcode}</p>
-                    <p>🗓 {pet?.dateLastSeen.toLocaleDateString()}</p>
-                    <p className="text-xs pt-3">Reported {convertTime(createdAt)}; Updated {convertTime(lastModifiedAt)}</p>
+                    <p>🗓 {pet?.dateLastSeen.toLocaleDateString("en-US", { timeZone: "UTC" })}</p>
+                    {sortBy === "Most recently updated"
+                        ? <p>Updated {convertTime(lastModifiedAt)}</p>
+                        : <p>Reported {convertTime(createdAt)}</p>
+                    }
                 </div>
 
                 <div className="grid grid-cols-1 pt-5 border-t">
