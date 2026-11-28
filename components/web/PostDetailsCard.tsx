@@ -3,7 +3,6 @@ import { CollapsibleContent, Collapsible, CollapsibleTrigger } from "../ui/colla
 import { Sex, Species, Status } from "@/generated/prisma/enums";
 
 export interface PostDetails {
-    id: number;
     contactEmail: string;
     pet: {
         id: number;
@@ -30,7 +29,7 @@ export interface PostDetails {
 // Used to display post details on the Post Details Page
 export default function PostDetailsCard({ pet, contactEmail }: PostDetails) {
 
-    const date = pet?.dateLastSeen.toLocaleDateString();
+    const date = pet?.dateLastSeen.toLocaleDateString("en-US", { timeZone: "UTC" });
     const details = [
         { label: "Status: ", value: pet?.status },
         { label: "Date Last Seen: ", value: date },
@@ -43,14 +42,14 @@ export default function PostDetailsCard({ pet, contactEmail }: PostDetails) {
     return (
         <div className="grid grid-row-2 w-full max-w-6xl mx-auto text-base lg:text-2xl tracking-wider font-bold text-nowrap">
             <div className="flex flex-col md:flex-row bg-white rounded-md shadow-lg ">
-                <div className="h-70 sm:h-120 lg:h-150 shrink-0 md:aspect-2/3 rounded-md bg-grey-200 m-3">
+                <div className="h-70 sm:h-120 lg:h-150 shrink-0 md:aspect-2/3 md:rounded-l-md bg-gray-100 mr-3">
                     <Image
                         src={pet?.image?.imgUrl ?? "https://res.cloudinary.com/l0ozosb1/image/upload/v1789613502/no_image.avif"}
                         width={500}
                         height={500}
-                        style={{ objectFit: "fill" }}
+                        style={{ objectFit: "contain" }}
                         alt={pet?.image?.imgAltText ?? "This is a lost-pet image"}
-                        className="h-70 sm:h-120 w-full md:aspect-2/3 lg:h-150 object-cover rounded-md"
+                        className="h-70 sm:h-120 w-full md:aspect-2/3 lg:h-150 object-cover rounded-md md:py-6 md:px-5"
                     />
                 </div>
 
@@ -73,12 +72,14 @@ export default function PostDetailsCard({ pet, contactEmail }: PostDetails) {
                 </div>
             </div>
 
-            <Collapsible>
-                <CollapsibleTrigger className="w-full bg-primary text-primary-foreground hover:bg-primary/80 rounded-md h-15 text-2xl">Contact Owner</CollapsibleTrigger>
-                <CollapsibleContent>
-                    <p className="bg-white text-center p-5 rounded-b-md">Contact Information: <span className="text-gray-600">{contactEmail}</span></p>
-                </CollapsibleContent>
-            </Collapsible>
+            {pet?.status === "Lost" &&
+                <Collapsible>
+                    <CollapsibleTrigger className="w-full bg-primary text-primary-foreground hover:bg-primary/80 rounded-md h-15 text-2xl">Contact Owner</CollapsibleTrigger>
+                    <CollapsibleContent>
+                        <p className="bg-white text-center p-5 rounded-b-md">Contact Information: <span className="text-gray-600">{contactEmail}</span></p>
+                    </CollapsibleContent>
+                </Collapsible>
+            }
         </div>
 
     )
