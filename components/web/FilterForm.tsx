@@ -45,7 +45,7 @@ export default function FilterForm() {
         setSelectedSex("All");
         setSelectedState("All");
         setSelectedSortBy("Most recently reported");
-        router.push("/lost-pet-gallery");
+        router.push("/lost-pet-gallery?species=All&status=Lost&sex=All&state=All&city=&zipcode=&petName=&petID=&sortBy=Most+recently+reported");
     }
 
     return (

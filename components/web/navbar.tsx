@@ -15,7 +15,7 @@ export default function Navbar() {
                 <div className="flex items-center gap-12 font-semibold">
                     <Link className="link-hover-effect" href="/">Home</Link>
                     <Link className="link-hover-effect" href="/report-pet">Report Pet</Link>
-                    <Link className="link-hover-effect" href="/lost-pet-gallery">Lost Pet Gallery</Link>
+                    <Link className="link-hover-effect" href="/lost-pet-gallery?species=All&status=Lost&sex=All&state=All&city=&zipcode=&petName=&petID=&sortBy=Most+recently+reported">Lost Pet Gallery</Link>
                     <Link className="link-hover-effect" href="/dashboard">Dashboard</Link>
                 </div>
 

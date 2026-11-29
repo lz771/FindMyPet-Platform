@@ -13,7 +13,7 @@ export default function Home() {
       <section className="flex flex-col justify-center items-center gap-y-5">
         <h1 className="customized-h1">Help Find Lost Pets In Your Area</h1>
         <p>Click the following button to browse reported cases in FindMyPet</p>
-          <Link className={buttonVariants({ size: "xl" })} href="/lost-pet-gallery">Go to Gallery</Link>
+          <Link className={buttonVariants({ size: "xl" })} href="/lost-pet-gallery?species=All&status=Lost&sex=All&state=All&city=&zipcode=&petName=&petID=&sortBy=Most+recently+reported">Go to Gallery</Link>
       </section>
     </div>
 
