@@ -158,9 +158,13 @@
 }
 
 .secondary-btn{ 
-  @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-gray-300 rounded-md font-semibold text-base h-10 px-4 cursor-pointer;
+  @apply bg-secondary text-secondary-foreground hover:bg-gray-300 border border-gray-300 rounded-md font-semibold text-base h-10 px-4 cursor-pointer;
 }
 
 .upload-btn{
-  @apply bg-light-red-1 text-primary-foreground rounded-sm font-semibold hover:bg-light-red-1/80 text-sm h-8 px-2 cursor-pointer;
+  @apply bg-light-red-1 text-primary-foreground rounded-md font-semibold hover:bg-light-red-1/80 text-base h-10 px-4 cursor-pointer;
+}
+
+.remove-img-btn{
+  @apply bg-primary-foreground text-light-red-1 rounded-md font-semibold hover:bg-gray-300 border border-gray-300 text-base h-10 px-4 cursor-pointer;
 }

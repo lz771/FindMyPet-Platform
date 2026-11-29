@@ -8,14 +8,13 @@ import { InputGroup, InputGroupTextarea } from "../ui/input-group"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "../ui/select"
 import Image from "next/image";
 import { CheckCircle2Icon, UploadIcon } from "lucide-react"
-import { useActionState, useState } from "react"
+import { useActionState, useEffect, useRef, useState } from "react"
 import { Button } from "../ui/button"
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "../ui/alert-dialog"
 import { useRouter, redirect } from "next/navigation";
 import { updatePost } from "@/app/actions/post.action"
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert"
 import { DashboardPost, FormState, sex, species, states, status } from "@/lib/shared/shared"
-import { formatDate } from "@/lib/shared/utils"
 
 type EditPostFormState = FormState & {
     errors?: {
@@ -24,48 +23,62 @@ type EditPostFormState = FormState & {
 };
 
 const initialState: EditPostFormState = {
-    success: false,
+    success: undefined,
     errors: {},
     message: "",
 }
 
 export default function EditPostForm({ id, pet, contactEmail }: DashboardPost) {
-    // Catch error messages sent from the server-side validation and display them on the form UI
     const [state, action, isPending] = useActionState<EditPostFormState, FormData>(updatePost, initialState);
-
     const router = useRouter();
 
-    // Preview image
-    const [imagePreview, setImagePreview] = useState(pet?.image?.imgUrl);
-    const [alertDialogOpen, setAlertDialogOpen] = useState(false);
-
-    // Format date
-    let dateLastSeen = "";
-    if (pet?.dateLastSeen) dateLastSeen = formatDate(pet?.dateLastSeen);
-
-    // Prevent losing field values the user just entered when the form is submitted but validation fails
+    // Prevent losing field values the user just entered when server-side validation fails
     const [petName, setPetName] = useState(pet?.name);
     const [email, setEmail] = useState(contactEmail);
-    const [date, setDate] = useState(dateLastSeen);
+    const [date, setDate] = useState(pet?.dateLastSeen.toLocaleDateString("en-CA", { timeZone: "UTC" }));
     const [city, setCity] = useState(pet?.location.city);
     const [zipcode, setZipcode] = useState(pet?.location.zipcode);
     const [description, setDescription] = useState(pet?.description);
 
-    // Preview the uploaded image in the form
+    const [isImageRemoved, setIsImageRemoved] = useState(0);
+    const [imagePreview, setImagePreview] = useState<string | undefined>(pet?.image?.imgUrl);
+    const [alertDialogOpen, setAlertDialogOpen] = useState(false);
+
+    // Preview the selected image in the form
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
 
         if (file && file.size > 0) {
             const url = URL.createObjectURL(file);
             setImagePreview(url);
+            setIsImageRemoved(0);
         }
     }
+
+    // Reset image preview when server-side validation fails
+    useEffect(() => {
+        if (!state.success){
+            setImagePreview(pet?.image?.imgUrl);
+            setIsImageRemoved(0);
+        }
+    }, [state]);
 
     // Return to the dashboard if the post is updated successfully
     if (state.success) {
         setTimeout(() => {
             redirect("/dashboard");
         }, 2000);
+    }
+
+    // Remove pet photo url and image preview
+    const imgRef = useRef<HTMLInputElement>(null);
+    const removeImage = () => {
+        if (imgRef.current) {
+            imgRef.current.value = "";
+            setImagePreview(undefined);
+            setIsImageRemoved(1);
+            console.log("Image removed");
+        }
     }
 
     return (
@@ -283,7 +296,7 @@ export default function EditPostForm({ id, pet, contactEmail }: DashboardPost) {
 
                     <FieldSet>
                         <FieldLegend>Pet Photo</FieldLegend>
-                        <Card className="grid grid-cols-2 items-center px-5 mb-5">
+                        <Card className="grid grid-cols-2 items-center mb-5">
                             <figure className="flex flex-col items-center border-r border-gray-200">
                                 <Image
                                     src={imagePreview ?? "https://res.cloudinary.com/l0ozosb1/image/upload/v1789613502/no_image.avif"}
@@ -291,25 +304,28 @@ export default function EditPostForm({ id, pet, contactEmail }: DashboardPost) {
                                     height={500}
                                     style={{ objectFit: "contain" }}
                                     alt={pet?.image?.imgAltText ?? "This is a lost-pet image"}
-                                    className="w-full h-50"
+                                    className="w-60 h-50"
                                 />
                                 <figcaption className="text-gray-500">Current Photo</figcaption>
                             </figure>
 
-                            <div className="place-self-center">
-                                <FieldLabel htmlFor="image" className="orange-btn"><UploadIcon />Upload A Pet Photo</FieldLabel>
+                            <div className="place-self-center space-y-2">
+                                <FieldLabel htmlFor="image" className="upload-btn"><UploadIcon />Upload A Pet Photo</FieldLabel>
                                 <Input
                                     id="image"
                                     name="image"
                                     type="file"
+                                    ref={imgRef}
                                     accept="image/*"
                                     onChange={handleImageChange}
                                     aria-invalid={Boolean(state.errors?.image)}
                                     className="hidden" />
+                                <button className="remove-img-btn" type="button" onClick={removeImage}>Remove Photo</button>
                                 <FieldError>{state.errors?.image}</FieldError>
                             </div>
 
                             <input type="hidden" id="postID" name="postID" value={id} />
+                            <input type="hidden" id="isImageRemoved" name="isImageRemoved" value={isImageRemoved}/>
                         </Card>
                     </FieldSet>
                 </CardContent>

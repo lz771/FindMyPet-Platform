@@ -73,7 +73,7 @@ export const status = [
 ]
 
 export type FormState = {
-    success: boolean,
+    success?: boolean,
     errors?: {
         petName?: string[]
         email?: string[]

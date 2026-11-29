@@ -3,7 +3,6 @@
 import { v2 as cloudinary } from 'cloudinary';
 import { prisma } from '@/lib/prisma'
 import { createPostSchema, editPostSchema } from '@/lib/validations/schemas';
-import { auth } from "@clerk/nextjs/server"
 import { Sex, Species, Status } from '@/generated/prisma/enums';
 import { revalidatePath } from 'next/cache';
 import { heapSort } from '@/lib/heapSort';
@@ -262,7 +261,7 @@ export async function deletePost(postID: number) {
 
     // Check if the post belongs to the user
     const post = await prisma.post.findFirst({
-        where: { 
+        where: {
             userID: dbUser.id,
             id: postID,
         },
@@ -288,16 +287,16 @@ export async function deletePost(postID: number) {
             .destroy(post.pet?.image?.cloudinaryImgID)
             .then(result => console.log(`Cloudinary image deletion result: ${result.result}`));
     }
-    
+
     console.log("Post deleted successfully");
 }
 
 export async function updatePost(initialState: any, formData: FormData) {
     let updateResult;
+
     try {
         // Verify authentication
-        const { isAuthenticated, userId } = await auth();
-        if (!isAuthenticated) throw new Error("Unauthenticated!");
+        const dbUser = await getAuthenticatedUser();
 
         // Get form data
         const rawData = {
@@ -314,7 +313,7 @@ export async function updatePost(initialState: any, formData: FormData) {
             status: formData.get("status") as Status,
         };
         const postID = Number(formData.get("postID"));
-
+        const isImageRemoved = Number(formData.get("isImageRemoved"));
         const validatedFields = editPostSchema.safeParse(rawData);
 
         // Return if the form data is invalid
@@ -326,12 +325,6 @@ export async function updatePost(initialState: any, formData: FormData) {
                 message: "Please fix the input field errors before submitting again.",
             }
         }
-
-        // Check if the clerk user id is mapped to a user record in database
-        const dbUser = await prisma.user.findUnique({
-            where: { clerkID: userId },
-        });
-        if (!dbUser) throw new Error("User not found in the database");
 
         // Check if the post belongs to the db user
         const post = await prisma.post.findFirst({
@@ -414,13 +407,11 @@ export async function updatePost(initialState: any, formData: FormData) {
 
             // Update image record
             let oldCloudinaryImgID;
-            if (isImageUploaded) {
-                // Get the old image's public id so it can be deleted from Cloudinary
-                const oldImage = await tx.image.findFirst({
-                    where: { petID: updatePet.id }
-                });
-                oldCloudinaryImgID = oldImage?.cloudinaryImgID;
+            const oldImage = await tx.image.findFirst({
+                where: { petID: updatePet.id }
+            });
 
+            if (isImageUploaded) { // User updates the pet photo
                 await tx.image.update({
                     where: { petID: updatePet.id },
                     data: {
@@ -428,16 +419,26 @@ export async function updatePost(initialState: any, formData: FormData) {
                         imgUrl,
                     },
                 });
+                oldCloudinaryImgID = oldImage?.cloudinaryImgID;
+            } else if (isImageRemoved && oldImage?.cloudinaryImgID) { // User removes the pet photo and it is not the default one
+                await tx.image.update({
+                    where: { petID: updatePet.id },
+                    data: {
+                        cloudinaryImgID: null,
+                        imgUrl: "https://res.cloudinary.com/l0ozosb1/image/upload/v1789613502/no_image.avif",
+                    },
+                });
+                oldCloudinaryImgID = oldImage?.cloudinaryImgID;
             }
             return { oldCloudinaryImgID };
         });
 
-        // 3. If the user previously uploaded a pet photo before and now updates it, delete the old one from Cloudinary
-        if (updateResult?.oldCloudinaryImgID) {
+        // 3. Delete the old pet photo from Cloudinary
+        if (updateResult?.oldCloudinaryImgID) { 
             await cloudinary.uploader
                 .destroy(updateResult.oldCloudinaryImgID)
                 .then(result => console.log(`Cloudinary image deletion result: ${result.result}`));
-        }
+        } 
 
         console.log(`Post successfully updated`);
 
@@ -450,7 +451,7 @@ export async function updatePost(initialState: any, formData: FormData) {
     } catch (error) {
         console.log("Failed to update post information: ", error);
 
-        // Delete the newly uploaded image from Cloudinary
+        // Delete the newly uploaded image(pet photo) from Cloudinary
         if (updateResult?.oldCloudinaryImgID) {
             await cloudinary.uploader
                 .destroy(updateResult.oldCloudinaryImgID)
