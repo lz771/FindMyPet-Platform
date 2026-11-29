@@ -1,4 +1,4 @@
-import { Post } from "@/components/web/PostCard";
+import { Post } from "./shared/shared";
 
 // Used to sort posts from most recent to oldest (createdAt / lastModifiedAt) date time
 export function heapSort(posts: Post[], dateType: string) {

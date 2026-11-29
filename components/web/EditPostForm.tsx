@@ -7,90 +7,17 @@ import { Input } from "../ui/input"
 import { InputGroup, InputGroupTextarea } from "../ui/input-group"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "../ui/select"
 import Image from "next/image";
-import { PostDetails } from "./PostDetailsCard"
 import { CheckCircle2Icon, UploadIcon } from "lucide-react"
 import { useActionState, useState } from "react"
 import { Button } from "../ui/button"
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "../ui/alert-dialog"
 import { useRouter, redirect } from "next/navigation";
-import { FormState } from "./CreatePostForm"
 import { updatePost } from "@/app/actions/post.action"
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert"
+import { DashboardPost, FormState, sex, species, states, status } from "@/lib/shared/shared"
 import { formatDate } from "@/lib/shared/utils"
 
-const species = [
-    { label: "Cat", value: "Cat" },
-    { label: "Dog", value: "Dog" },
-    { label: "Bird", value: "Bird" },
-    { label: "Other", value: "Other" },
-]
-
-const sex = [
-    { label: "Male", value: "Male" },
-    { label: "Female", value: "Female" },
-    { label: "Unknown", value: "Unknown" },
-]
-
-const status = [
-    { label: "Lost", value: "Lost" },
-    { label: "Reunited", value: "Reunited" },
-]
-
-const states = [
-    { label: "Alabama", value: "AL" },
-    { label: "Alaska", value: "AK" },
-    { label: "Arizona", value: "AZ" },
-    { label: "Arkansas", value: "AR" },
-    { label: "California", value: "CA" },
-    { label: "Colorado", value: "CO" },
-    { label: "Connecticut", value: "CT" },
-    { label: "Delaware", value: "DE" },
-    { label: "Florida", value: "FL" },
-    { label: "Georgia", value: "GA" },
-    { label: "Hawaii", value: "HI" },
-    { label: "Idaho", value: "ID" },
-    { label: "Illinois", value: "IL" },
-    { label: "Indiana", value: "IN" },
-    { label: "Iowa", value: "IA" },
-    { label: "Kansas", value: "KS" },
-    { label: "Kentucky", value: "KY" },
-    { label: "Louisiana", value: "LA" },
-    { label: "Maine", value: "ME" },
-    { label: "Maryland", value: "MD" },
-    { label: "Massachusetts", value: "MA" },
-    { label: "Michigan", value: "MI" },
-    { label: "Minnesota", value: "MN" },
-    { label: "Mississippi", value: "MS" },
-    { label: "Missouri", value: "MO" },
-    { label: "Montana", value: "MT" },
-    { label: "Nebraska", value: "NE" },
-    { label: "Nevada", value: "NV" },
-    { label: "New Hampshire", value: "NH" },
-    { label: "New Jersey", value: "NJ" },
-    { label: "New Mexico", value: "NM" },
-    { label: "New York", value: "NY" },
-    { label: "North Carolina", value: "NC" },
-    { label: "North Dakota", value: "ND" },
-    { label: "Ohio", value: "OH" },
-    { label: "Oklahoma", value: "OK" },
-    { label: "Oregon", value: "OR" },
-    { label: "Pennsylvania", value: "PA" },
-    { label: "Rhode Island", value: "RI" },
-    { label: "South Carolina", value: "SC" },
-    { label: "South Dakota", value: "SD" },
-    { label: "Tennessee", value: "TN" },
-    { label: "Texas", value: "TX" },
-    { label: "Utah", value: "UT" },
-    { label: "Vermont", value: "VT" },
-    { label: "Virginia", value: "VA" },
-    { label: "Washington", value: "WA" },
-    { label: "West Virginia", value: "WV" },
-    { label: "Wisconsin", value: "WI" },
-    { label: "Wyoming", value: "WY" },
-]
-
 type EditPostFormState = FormState & {
-    success: boolean,
     errors?: {
         status?: string[]
     },
@@ -102,8 +29,7 @@ const initialState: EditPostFormState = {
     message: "",
 }
 
-export default function EditPostForm({ id, pet, contactEmail }: PostDetails) {
-
+export default function EditPostForm({ id, pet, contactEmail }: DashboardPost) {
     // Catch error messages sent from the server-side validation and display them on the form UI
     const [state, action, isPending] = useActionState<EditPostFormState, FormData>(updatePost, initialState);
 

@@ -8,31 +8,13 @@ import { PencilIcon, TrashIcon} from "lucide-react"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "../ui/alert-dialog";
 import { useState } from "react";
 import { useRouter } from "next/navigation"
+import { PostWithPet } from "@/lib/shared/shared";
 
-export interface Post {
+interface ActivePostCardProps extends PostWithPet{
     id: number;
-    pet: {
-        id: number;
-        name: string;
-        sex: Sex;
-        species: Species;
-        dateLastSeen: Date;
-        status: Status;
-
-        location: {
-            city: string;
-            state: string;
-            zipcode: string;
-        };
-
-        image: {
-            imgUrl: string;
-            imgAltText: string;
-        } | null;
-    } | null;
 }
 
-export default function ActivePostCard({ id, pet }: Post) {
+export default function ActivePostCard({ id, pet }: ActivePostCardProps) {
     const [alertDialogOpen, setAlertDialogOpen] = useState(false);
     const router = useRouter();
 

@@ -2,37 +2,15 @@ import Image from "next/image";
 import { Badge } from "../ui/badge";
 import { buttonVariants } from "../ui/button";
 import Link from "next/link";
-import { Sex, Species, Status } from "@/generated/prisma/enums";
 import { convertTime } from "@/lib/shared/utils";
+import { Post } from "@/lib/shared/shared";
 
-export interface Post {
-    id: number;
-    createdAt: Date;
-    lastModifiedAt: Date;
+interface PostCardProps extends Post{
     sortBy: string;
-    pet: {
-        id: number;
-        name: string;
-        sex: Sex;
-        species: Species;
-        dateLastSeen: Date;
-        status: Status;
-
-        location: {
-            city: string;
-            state: string;
-            zipcode: string;
-        };
-
-        image: {
-            imgUrl: string;
-            imgAltText: string;
-        } | null;
-    } | null;
 }
 
 // A reusable post card for displaying post 
-export default function PostCard({ id, createdAt, lastModifiedAt, pet, sortBy }: Post) {
+export default function PostCard({ id, createdAt, lastModifiedAt, pet, sortBy }: PostCardProps) {
     return (
         <div className="w-full max-w-lg mx-auto flex flex-row bg-white rounded-md shadow-lg text-base text-nowrap">
             <div className="relative h-70 w-1/2 shrink-0 rounded-l-md rounded-tr-none bg-gray-200">

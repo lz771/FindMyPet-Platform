@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { Button } from "../ui/button";
 import { ScrollArea, ScrollBar } from "../ui/scroll-area";
-import { Post } from "./PostCard";
+import { Post } from "@/lib/shared/shared";
 import ActivePostCard from "./ActivePostCard";
 import { heapSort } from "@/lib/heapSort";
 
-export interface DashboardCardProps {
+interface DashboardCardProps {
     posts: Post[];
     username: string;
 }

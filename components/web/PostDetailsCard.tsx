@@ -1,30 +1,6 @@
 import Image from "next/image";
 import { CollapsibleContent, Collapsible, CollapsibleTrigger } from "../ui/collapsible";
-import { Sex, Species, Status } from "@/generated/prisma/enums";
-
-export interface PostDetails {
-    contactEmail: string;
-    pet: {
-        id: number;
-        name: string;
-        sex: Sex;
-        species: Species;
-        dateLastSeen: Date;
-        status: Status;
-        description: string | null;
-
-        location: {
-            city: string;
-            state: string;
-            zipcode: string;
-        };
-
-        image: {
-            imgUrl: string;
-            imgAltText: string;
-        } | null;
-    } | null;
-}
+import { PostDetails } from "@/lib/shared/shared";
 
 // Used to display post details on the Post Details Page
 export default function PostDetailsCard({ pet, contactEmail }: PostDetails) {

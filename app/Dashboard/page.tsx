@@ -1,7 +1,7 @@
 import { auth } from "@clerk/nextjs/server"
 import { fetchPostsByClerkId } from "../actions/post.action";
-import { Post } from "@/components/web/PostCard";
 import DashboardCard from "@/components/web/DashboardCard";
+import { Post } from "@/lib/shared/shared";
 
 // Display user's posts, and manage posts
 export default async function DashboardPage() {

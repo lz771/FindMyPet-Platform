@@ -1,6 +1,6 @@
 import { fetchPostByClerkAndPostIds } from '@/app/actions/post.action';
 import EditPostForm from '@/components/web/EditPostForm';
-import { PostDetails } from '@/components/web/PostDetailsCard';
+import { DashboardPost } from '@/lib/shared/shared';
 import { auth } from '@clerk/nextjs/server'
 
 interface EditPostPageProps {
@@ -15,8 +15,8 @@ export default async function EditPostPage({ params }: EditPostPageProps) {
   if (!isAuthenticated) return redirectToSignIn();
 
   // Get the post by post id & Clerk user id
-  let pet: PostDetails["pet"];
-  let contactEmail: PostDetails["contactEmail"];
+  let pet: DashboardPost["pet"];
+  let contactEmail: DashboardPost["contactEmail"];
   try {
     const result = await fetchPostByClerkAndPostIds(userId, Number(id));
     pet = result.post.pet;

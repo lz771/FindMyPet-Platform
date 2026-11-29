@@ -7,9 +7,9 @@ import { auth } from "@clerk/nextjs/server"
 import { Sex, Species, Status } from '@/generated/prisma/enums';
 import { revalidatePath } from 'next/cache';
 import { heapSort } from '@/lib/heapSort';
-import { Post } from '@/components/web/PostCard';
-import { PostDetails } from '@/components/web/PostDetailsCard';
+import { Post, DashboardPost } from '@/lib/shared/shared';
 import { getAuthenticatedUser } from './user.action';
+
 
 interface SearchAndFilterValues {
     species?: string;
@@ -207,7 +207,7 @@ export async function fetchPostsByClerkId(clerkID: string): Promise<{ posts: Pos
     return { posts, username: dbUser.username };
 }
 
-export async function fetchPostByClerkAndPostIds(clerkID: string, id: number): Promise<{ post: PostDetails }> {
+export async function fetchPostByClerkAndPostIds(clerkID: string, id: number): Promise<{ post: DashboardPost }> {
     // Fetch the matching db user by Clerk ID
     const dbUser = await prisma.user.findUnique({
         where: { clerkID },
