@@ -257,27 +257,39 @@ export async function fetchPostByClerkAndPostIds(clerkID: string, id: number): P
 }
 
 export async function deletePost(postID: number) {
-
     // Verify authentication
-    const { isAuthenticated, userId } = await auth();
-    if (!isAuthenticated) throw new Error("Unauthenticated!");
-
-    // Check if the clerk id has a mapped user in the database
-    const dbUser = await prisma.user.findUnique({
-        where: { clerkID: userId },
-    });
-    if (!dbUser) throw new Error("User not found in the database");
+    const dbUser = await getAuthenticatedUser();
 
     // Check if the post belongs to the user
     const post = await prisma.post.findFirst({
-        where: { userID: dbUser.id, },
+        where: { 
+            userID: dbUser.id,
+            id: postID,
+        },
+        select: {
+            id: true,
+            pet: {
+                select: {
+                    image: true,
+                }
+            }
+        }
     });
     if (!post) throw new Error("Sorry, this post is not yours. You can only delete your own posts.");
 
-    // Delete the post
+    // Delete the post  
     await prisma.post.delete({
-        where: { id: postID },
+        where: { id: post.id },
     })
+
+    // Delete associated pet photo from Cloudinary
+    if (post.pet?.image?.cloudinaryImgID) {
+        await cloudinary.uploader
+            .destroy(post.pet?.image?.cloudinaryImgID)
+            .then(result => console.log(`Cloudinary image deletion result: ${result.result}`));
+    }
+    
+    console.log("Post deleted successfully");
 }
 
 export async function updatePost(initialState: any, formData: FormData) {
@@ -424,7 +436,7 @@ export async function updatePost(initialState: any, formData: FormData) {
         if (updateResult?.oldCloudinaryImgID) {
             await cloudinary.uploader
                 .destroy(updateResult.oldCloudinaryImgID)
-                .then(result => console.log(`Image deletion result: ${result}`));
+                .then(result => console.log(`Cloudinary image deletion result: ${result.result}`));
         }
 
         console.log(`Post successfully updated`);
@@ -442,7 +454,7 @@ export async function updatePost(initialState: any, formData: FormData) {
         if (updateResult?.oldCloudinaryImgID) {
             await cloudinary.uploader
                 .destroy(updateResult.oldCloudinaryImgID)
-                .then(result => console.log(result));
+                .then(result => console.log(`Cloudinary image deletion result due to post update failure: ${result.result}`));
         }
 
         return {
