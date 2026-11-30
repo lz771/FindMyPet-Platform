@@ -165,7 +165,8 @@
   @apply text-3xl font-semibold text-center tracking-wider;
 }
 
-.sign-in-btn {
+/* For sign-in and upload image buttons */
+.orange-btn {
   @apply bg-light-orange text-primary-foreground rounded-md font-semibold hover:bg-light-orange/80 text-base h-10 px-4 cursor-pointer;
 }
 
@@ -179,11 +180,6 @@
 
 .secondary-btn {
   @apply bg-secondary text-secondary-foreground hover:bg-gray-300 border border-gray-500 rounded-md font-semibold text-base h-10 px-4 cursor-pointer;
-}
-
-/* check wtih sign-in button */
-.upload-btn {
-  @apply bg-light-orange text-primary-foreground rounded-md font-semibold hover:bg-light-orange/80 text-base py-2 px-4 cursor-pointer;
 }
 
 .remove-img-btn {

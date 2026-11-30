@@ -234,11 +234,11 @@ export default function CreatePostForm() {
                     </FieldSet>
 
                     <FieldSeparator className="mt-8 mb-1" />
-
+ 
                     <FieldSet>
                         <FieldLegend>Pet Photo</FieldLegend>
                         <div className="flex items-center gap-2">
-                            <FieldLabel htmlFor="image" className="upload-btn" ><UploadIcon size={15} />Upload A Pet Photo</FieldLabel>
+                            <FieldLabel htmlFor="image" className="orange-btn" ><UploadIcon size={15} />Upload A Pet Photo</FieldLabel>
                             <input
                                 id="image"
                                 name="image"

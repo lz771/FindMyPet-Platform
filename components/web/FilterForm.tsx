@@ -188,7 +188,7 @@ export default function FilterForm() {
 
                 <div className="ml-auto py-2 space-x-8">
                     <Button className="secondary-btn" type="reset" onClick={handleReset}>Clear All</Button>
-                    <Button className="primary-btn p-4" type="submit">Find</Button>
+                    <Button className="primary-btn" type="submit">Find</Button>
                 </div>
             </div>
         </Form>

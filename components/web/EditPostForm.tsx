@@ -310,7 +310,7 @@ export default function EditPostForm({ id, pet, contactEmail }: DashboardPost) {
                             </figure>
 
                             <div className="place-self-center space-y-2">
-                                <FieldLabel htmlFor="image" className="upload-btn"><UploadIcon />Upload A Pet Photo</FieldLabel>
+                                <FieldLabel htmlFor="image" className="orange-btn"><UploadIcon />Upload A Pet Photo</FieldLabel>
                                 <Input
                                     id="image"
                                     name="image"

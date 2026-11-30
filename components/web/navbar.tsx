@@ -28,7 +28,7 @@ export default function Navbar() {
                         </SignUpButton>
 
                         <SignInButton>
-                            <button className="sign-in-btn">
+                            <button className="orange-btn">
                                 Sign In
                             </button>
                         </SignInButton>
