@@ -51,7 +51,7 @@ export default function FilterForm() {
     return (
         <Form action="/lost-pet-gallery">
             <div className="max-w-full bg-white flex flex-row space-x-5 px-6 py-4 shadow-sm">
-                <div>
+                <div className="space-y-1">
                     <Label htmlFor="species">Species</Label>
                     <Select
                         name="species"
@@ -70,7 +70,7 @@ export default function FilterForm() {
                     </Select>
                 </div>
 
-                <div>
+                <div className="space-y-1">
                     <Label htmlFor="status">Status</Label>
                     <Select
                         name="status"
@@ -89,7 +89,7 @@ export default function FilterForm() {
                     </Select>
                 </div>
 
-                <div>
+                <div className="space-y-1">
                     <Label htmlFor="sex">Sex</Label>
                     <Select
                         name="sex"
@@ -108,7 +108,7 @@ export default function FilterForm() {
                     </Select>
                 </div>
 
-                <div>
+                <div className="space-y-1">
                     <Label htmlFor="state">State</Label>
                     <Combobox
                         items={stateOptions}
@@ -131,7 +131,7 @@ export default function FilterForm() {
                     </Combobox>
                 </div>
 
-                <div>
+                <div className="space-y-1">
                     <Label htmlFor="city">City</Label>
                     <Input
                         id="city"
@@ -140,7 +140,7 @@ export default function FilterForm() {
                         className="w-35" />
                 </div>
 
-                <div>
+                <div className="space-y-1">
                     <Label htmlFor="zipcode">Zip Code</Label>
                     <Input
                         id="zipcode"
@@ -149,7 +149,7 @@ export default function FilterForm() {
                         className="w-35" />
                 </div>
 
-                <div>
+                <div className="space-y-1">
                     <Label htmlFor="petName">Pet Name</Label>
                     <Input
                         id="petName"
@@ -158,7 +158,7 @@ export default function FilterForm() {
                         className="w-35" />
                 </div>
 
-                <div>
+                <div className="space-y-1">
                     <Label htmlFor="petID">Pet ID</Label>
                     <Input
                         id="petID"
@@ -167,14 +167,14 @@ export default function FilterForm() {
                         className="w-35" />
                 </div>
 
-                <div>
+                <div className="space-y-1">
                     <Label htmlFor="sortBy">Sort by</Label>
                     <Select
                         name="sortBy"
                         value={selectedSortBy}
                         onValueChange={(e) => setSelectedSortBy(e)}>
                         <SelectTrigger id="sortBy" >
-                            <SelectValue className="w-32" />
+                            <SelectValue className="w-38" />
                         </SelectTrigger>
                         <SelectContent>
                             <SelectGroup>
@@ -187,8 +187,8 @@ export default function FilterForm() {
                 </div>
 
                 <div className="ml-auto py-2 space-x-8">
-                    <Button className="rounded-md p-4" type="reset" onClick={handleReset}>Clear All</Button>
-                    <Button className="rounded-md p-4" type="submit">Find</Button>
+                    <Button className="secondary-btn" type="reset" onClick={handleReset}>Clear All</Button>
+                    <Button className="primary-btn p-4" type="submit">Find</Button>
                 </div>
             </div>
         </Form>

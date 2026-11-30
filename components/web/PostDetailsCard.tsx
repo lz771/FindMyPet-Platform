@@ -33,26 +33,26 @@ export default function PostDetailsCard({ pet, contactEmail }: PostDetails) {
                     <div className="grid grid-cols-2 h-80">
                         <div className="grid grid-row-6 items-center">
                             {details.map((item) => (
-                                <p key={item.label} className="border-b-2"> {item.label}</p>
+                                <h2 key={item.label} className="border-b-2"> {item.label}</h2>
                             ))}
                         </div>
 
                         <div className="grid grid-row-6 text-gray-600 items-center">
                             {details.map((item) => (
-                                <p key={item.label} className="border-b-2">{item.value}</p>
+                                <h2 key={item.label} className="border-b-2">{item.value}</h2>
                             ))}
                         </div>
                     </div>
 
-                    <p className="font-bold mt-2">Description: <span className="text-base tracking-normal text-gray-600 text-wrap">{pet?.description ? pet.description : "N/A"}</span></p>
+                    <h2 className="font-bold mt-2">Description: <span className="text-base tracking-normal text-gray-600 text-wrap">{pet?.description ? pet.description : "N/A"}</span></h2>
                 </div>
             </div>
 
             {pet?.status === "Lost" &&
                 <Collapsible>
-                    <CollapsibleTrigger className="w-full bg-primary text-primary-foreground hover:bg-primary/80 rounded-md h-15 text-2xl">Contact Owner</CollapsibleTrigger>
+                    <CollapsibleTrigger className="contact-btn">Contact Owner</CollapsibleTrigger>
                     <CollapsibleContent>
-                        <p className="bg-white text-center p-5 rounded-b-md">Contact Information: <span className="text-gray-600">{contactEmail}</span></p>
+                        <h2 className="bg-white text-center p-5 rounded-b-md">Contact Information: <span className="text-gray-600">{contactEmail}</span></h2>
                     </CollapsibleContent>
                 </Collapsible>
             }

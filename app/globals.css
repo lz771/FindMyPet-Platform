@@ -47,9 +47,7 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  --color-light-red-1: #f2745e; 
-  --color-light-red-2: #ed573e;
-  --color-nav: #6f10b3;
+  --color-light-orange: #f2745e;
 }
 
 :root {
@@ -59,10 +57,10 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(48.735% 0.21111 314.114);
+  --primary: #7116a6;
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.985 0 0);
-  --secondary-foreground: oklch(48.735% 0.21111 314.114);;
+  --secondary-foreground: #7116a6;
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
   --accent: oklch(0.97 0 0);
@@ -125,46 +123,97 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply min-h-full bg-yellow-100 w-full text-foreground;
   }
+
   html {
     @apply font-electrolize;
+  }
+
+  h1 {
+    @apply text-4xl font-bold tracking-wider text-nowrap;
+  }
+
+  h2 {
+    @apply text-xl lg:text-2xl font-bold tracking-wider text-nowrap;
+  }
+
+  h3 {
+    @apply text-lg lg:text-xl font-bold tracking-wider text-nowrap;
+  }
+
+  section {
+    @apply flex flex-col justify-center items-center gap-y-5;
+  }
+
+  p {
+    @apply text-base text-gray-700;
+  }
+
+  header {
+    @apply bg-primary text-white text-lg
   }
 }
 
 .link-hover-effect {
-  @apply transition-colors  hover:text-fuchsia-600 hover:underline cursor-pointer;
+  @apply transition-colors hover:text-fuchsia-600 hover:underline cursor-pointer;
 }
 
-.customized-h1{
-  @apply text-4xl font-bold;
-}
-
-.form-title{
+.form-title {
   @apply text-3xl font-semibold text-center tracking-wider;
 }
 
-/* sign-in */
-.orange-btn{ 
-  @apply bg-light-red-1 text-primary-foreground rounded-md font-semibold hover:bg-light-red-1/80 text-base h-10 px-4 cursor-pointer;
+.sign-in-btn {
+  @apply bg-light-orange text-primary-foreground rounded-md font-semibold hover:bg-light-orange/80 text-base h-10 px-4 cursor-pointer;
 }
 
-.sign-up-btn{
-  @apply bg-fuchsia-600 text-white rounded-md font-semibold hover:bg-fuchsia-700 text-base h-10 px-4 cursor-pointer
-}
-.primary-btn{ 
-  @apply bg-primary text-primary-foreground hover:bg-primary/80 rounded-md font-semibold text-base h-10 px-4 cursor-pointer;
+.sign-up-btn {
+  @apply bg-fuchsia-600 text-white rounded-md font-semibold hover:bg-fuchsia-700 text-base h-10 px-4 cursor-pointer;
 }
 
-.secondary-btn{ 
-  @apply bg-secondary text-secondary-foreground hover:bg-gray-300 border border-gray-300 rounded-md font-semibold text-base h-10 px-4 cursor-pointer;
+.primary-btn {
+  @apply bg-primary text-primary-foreground hover:bg-primary/70 rounded-md font-semibold text-base h-10 px-4 cursor-pointer;
 }
 
-.upload-btn{
-  @apply bg-light-red-1 text-primary-foreground rounded-md font-semibold hover:bg-light-red-1/80 text-base h-10 px-4 cursor-pointer;
+.secondary-btn {
+  @apply bg-secondary text-secondary-foreground hover:bg-gray-300 border border-gray-500 rounded-md font-semibold text-base h-10 px-4 cursor-pointer;
 }
 
-.remove-img-btn{
-  @apply bg-primary-foreground text-light-red-1 rounded-md font-semibold hover:bg-gray-300 border border-gray-300 text-base h-10 px-4 cursor-pointer;
+/* check wtih sign-in button */
+.upload-btn {
+  @apply bg-light-orange text-primary-foreground rounded-md font-semibold hover:bg-light-orange/80 text-base py-2 px-4 cursor-pointer;
+}
+
+.remove-img-btn {
+  @apply bg-primary-foreground text-light-orange rounded-md font-semibold hover:bg-gray-300 border border-gray-500 text-base h-10 px-4 cursor-pointer;
+}
+
+.home-link-btn {
+  @apply bg-primary text-primary-foreground hover:bg-primary/70 rounded-md text-center font-semibold text-base py-3 px-5 cursor-pointer;
+}
+
+.card-link-btn {
+  @apply bg-primary text-primary-foreground hover:bg-primary/70 rounded-md text-center font-semibold text-base py-2 px-4 cursor-pointer;
+}
+
+.website-name {
+  @apply text-3xl font-bold font-mono;
+}
+
+.p-page {
+  @apply text-center text-lg;
+}
+
+.contact-btn {
+  @apply w-full bg-primary text-primary-foreground hover:bg-primary/80 rounded-md h-15 text-2xl;
+}
+
+.dashboard-btn {
+  @apply h-20 text-2xl font-bold bg-white text-black border-2 border-gray-300 hover:bg-gray-200 transition-colors rounded-md cursor-pointer;
+}
+
+.dashboard-title {
+  @apply col-span-6 row-span-1 flex items-center justify-center text-4xl bg-primary text-white font-bold tracking-wider drop-shadow-md rounded-lg
 }

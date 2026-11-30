@@ -1,6 +1,6 @@
 import FilterForm from "@/components/web/FilterForm";
 import PostCard from "@/components/web/PostCard";
-import { heapSort } from "@/lib/heapSort";
+import { heapSort } from "@/lib/shared/utils";
 import { getMatchingPosts } from "../actions/post.action";
 
 export default async function LostPetGalleryPage({
@@ -25,12 +25,12 @@ export default async function LostPetGalleryPage({
   const status = statusValue ? statusValue.toLowerCase() : "lost";
 
   return (
-    <div className="flex flex-col space-y-6">
+    <div className="flex flex-col space-y-6 pb-10">
       <FilterForm />
 
-      <h1 className="text-center">
+      <p className="p-page">
         {result.posts.length != 0 ? `There are ${result.posts.length} ${status} pets matching in your search` : `No ${status} pets match in your search`}
-      </h1>
+      </p>
 
       <div className="grid grid-cols-1 2xl:grid-cols-2 2xl:px-70 gap-3">
         {result.posts.map((post) => (

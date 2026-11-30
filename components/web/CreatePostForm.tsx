@@ -14,7 +14,7 @@ import { Alert, AlertDescription, AlertTitle } from "../ui/alert"
 import { FormState, sex, species, states } from "@/lib/shared/shared"
 
 const initialState: FormState = {
-    success: false,
+    success: undefined,
     errors: {},
     message: "",
 }
@@ -49,7 +49,7 @@ export default function CreatePostForm() {
         <Card className="w-full max-w-1/2 mx-auto my-10">
             <CardHeader>
                 <CardTitle className="form-title">Lost Pet Report Form</CardTitle>
-                <CardDescription className="text-center">Submit the form to create a lost-pet post in the Lost Pet Gallery</CardDescription>
+                <CardDescription>Submit the form to create a lost-pet post in the Lost Pet Gallery</CardDescription>
             </CardHeader>
 
             <FieldSeparator />

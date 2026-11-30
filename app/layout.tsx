@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Electrolize } from "next/font/google";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
-import Navbar from "@/components/web/navbar";
+import Navbar from "@/components/web/Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,13 +28,10 @@ export const metadata: Metadata = {
 // Root layout is used for all pages in the app
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <ClerkProvider> 
+    <ClerkProvider>
       <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${electrolize.variable} antialiased`}>
-        {/* <body className="min-h-full bg-yellow-100 w-full font-mono"> */}
         <body>
-
-            <Navbar />
-
+          <Navbar />
           <main>
             {children}
           </main>

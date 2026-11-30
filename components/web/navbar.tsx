@@ -4,11 +4,11 @@ import UserButton from "./UserButton"
 
 export default function Navbar() {
     return (
-        <header className="bg-nav text-white text-lg">
+        <header>
             <nav className="flex items-center gap-5 py-5 justify-between px-10">
-                <div className="flex items-center gap-4 font-mono">
+                <div className="flex items-center gap-4">
                     <Link href="/">
-                        <h1 className="text-3xl font-bold">FindMyPet</h1>
+                        <h1 className="website-name">FindMyPet</h1>
                     </Link>
                 </div>
 
@@ -28,7 +28,7 @@ export default function Navbar() {
                         </SignUpButton>
 
                         <SignInButton>
-                            <button className="orange-btn">
+                            <button className="sign-in-btn">
                                 Sign In
                             </button>
                         </SignInButton>

@@ -45,7 +45,7 @@ export default async function PostDetailsPage({ params }: PostDetailsPageProps) 
 
   return (
     <div className="flex flex-col items-center space-y-2 my-10 w-full max-w-6xl mx-auto px-5">
-      <h1 className="font-bold text-2xl sm:text-5xl text-gray-800 text-nowrap tracking-wider">{post?.pet?.status} {post?.pet?.species} in {post?.pet?.location.city}, {post?.pet?.location.state} {post?.pet?.location.zipcode}</h1>
+      <h1>{post?.pet?.status} {post?.pet?.species} in {post?.pet?.location.city}, {post?.pet?.location.state} {post?.pet?.location.zipcode}</h1>
       {post?.pet ? <PostDetailsCard pet={post.pet} contactEmail={post.contactEmail} /> : `Can not find the post details of post ${id}`}
     </div>
   );

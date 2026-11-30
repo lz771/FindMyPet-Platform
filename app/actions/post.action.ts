@@ -5,7 +5,7 @@ import { prisma } from '@/lib/prisma'
 import { createPostSchema, editPostSchema } from '@/lib/validations/schemas';
 import { Sex, Species, Status } from '@/generated/prisma/enums';
 import { revalidatePath } from 'next/cache';
-import { heapSort } from '@/lib/heapSort';
+import { heapSort } from '@/lib/shared/utils';
 import { Post, DashboardPost } from '@/lib/shared/shared';
 import { getAuthenticatedUser } from './user.action';
 
