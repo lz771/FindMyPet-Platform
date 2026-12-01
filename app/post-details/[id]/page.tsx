@@ -1,3 +1,4 @@
+import GoBackButon from "@/components/web/GoBackButton";
 import PostDetailsCard from "@/components/web/PostDetailsCard";
 import { prisma } from "@/lib/prisma";
 
@@ -44,9 +45,16 @@ export default async function PostDetailsPage({ params }: PostDetailsPageProps) 
   });
 
   return (
-    <div className="flex flex-col items-center space-y-2 my-10 w-full max-w-6xl mx-auto px-5">
-      <h1>{post?.pet?.status} {post?.pet?.species} in {post?.pet?.location.city}, {post?.pet?.location.state} {post?.pet?.location.zipcode}</h1>
-      {post?.pet ? <PostDetailsCard pet={post.pet} contactEmail={post.contactEmail} /> : `Can not find the post details of post ${id}`}
+    <div className="flex flex-col space-y-2 mb-10 w-full max-w-6xl mx-auto px-5">
+      <div className="items-start">
+        <GoBackButon text="Back to Previous Page" />
+      </div>
+
+      <section>
+        <h1>{post?.pet?.status} {post?.pet?.species} in {post?.pet?.location.city}, {post?.pet?.location.state} {post?.pet?.location.zipcode}</h1>
+        {post?.pet ? <PostDetailsCard pet={post.pet} contactEmail={post.contactEmail} /> : `Can not find the post details of post ${id}`}
+      </section>
+
     </div>
   );
 }

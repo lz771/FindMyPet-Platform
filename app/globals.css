@@ -194,6 +194,9 @@
   @apply bg-primary text-primary-foreground hover:bg-primary/70 rounded-md text-center font-semibold text-base py-2 px-4 cursor-pointer;
 }
 
+.go-back-btn {
+  @apply flex flex-row items-center transition-colors hover:text-fuchsia-600 cursor-pointer text-lg font-bold text-gray-600 py-5;
+}
 .website-name {
   @apply text-3xl font-bold font-mono;
 }

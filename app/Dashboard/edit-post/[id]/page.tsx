@@ -1,5 +1,6 @@
 import { fetchPostByClerkAndPostIds } from '@/app/actions/post.action';
 import EditPostForm from '@/components/web/EditPostForm';
+import GoBackButon from '@/components/web/GoBackButton';
 import { DashboardPost } from '@/lib/shared/shared';
 import { auth } from '@clerk/nextjs/server'
 
@@ -27,7 +28,11 @@ export default async function EditPostPage({ params }: EditPostPageProps) {
   }
 
   return (
-    <div>
+    <div className="flex flex-col w-full mx-auto items-center mb-5">
+      <div className="w-1/2">
+        <GoBackButon text="Back to Dashboard" />
+      </div>
+
       <EditPostForm
         id={Number(id)}
         pet={pet}

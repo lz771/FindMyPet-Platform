@@ -82,7 +82,7 @@ export default function EditPostForm({ id, pet, contactEmail }: DashboardPost) {
     }
 
     return (
-        <Card className="w-full max-w-1/2 mx-auto my-10">
+        <Card className="w-1/2 mx-auto">
             <CardHeader>
                 <CardTitle className="form-title">Edit Post Information</CardTitle>
             </CardHeader>
