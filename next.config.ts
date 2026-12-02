@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
 
   // ngrok
-  allowedDevOrigins: [process.env.NGROK_FORWARDING_URL!],
+  allowedDevOrigins: process.env.NGROK_FORWARDING_URL ? [process.env.NGROK_FORWARDING_URL] : [],
 
   images: {
     remotePatterns: [
