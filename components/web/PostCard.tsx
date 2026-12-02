@@ -18,7 +18,7 @@ export default function PostCard({ id, createdAt, lastModifiedAt, pet, sortBy }:
                     src={pet?.image?.imgUrl ?? "https://res.cloudinary.com/l0ozosb1/image/upload/v1789613502/no_image.avif"}
                     width={500}
                     height={500}
-                    style={{ objectFit: "fill" }}
+                    style={{ objectFit: "contain" }}
                     alt={pet?.image?.imgAltText ?? "This is a lost-pet image"}
                     className="w-full h-full object-cover rounded-l-md rounded-tr-none"
                 />
