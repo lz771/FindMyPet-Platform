@@ -28,9 +28,9 @@ export default function DashboardCard({ posts, username }: DashboardCardProps) {
             </div>
 
             <h1 className="dashboard-title">My Posts</h1>
-            <div className="col-span-6 row-span-5 bg-white drop-shadow-md rounded-lg mt-5">      
-                {dashboardContent === "my posts" &&
-                    (<ScrollArea className="h-full w-full rounded-md py-5">      
+            <div className="col-span-6 row-span-5 bg-white drop-shadow-md rounded-lg mt-5">
+                {dashboardContent === "my posts" && posts.length > 0 &&
+                    (<ScrollArea className="h-full w-full rounded-md py-5">
                         <div className="flex flex-col gap-2">
                             {posts.map((post) => (
                                 <div key={post.id} className="my-1">
@@ -39,8 +39,11 @@ export default function DashboardCard({ posts, username }: DashboardCardProps) {
                                         pet={post.pet} />}
                                 </div>
                             ))}
-                        </div>  
+                        </div>
                     </ScrollArea>)}
+
+                {dashboardContent === "my posts" && posts.length === 0
+                    && <h3 className="grid grid-rows-1 place-items-center h-1/2 font-normal">No posts created yet</h3>}
             </div>
         </div>
     )
