@@ -13,6 +13,7 @@ export default function PostDetailsCard({ pet, contactEmail }: PostDetails) {
         { label: "Pet Name: ", value: pet?.name },
         { label: "Pet ID: ", value: pet?.id },
         { label: "Species: ", value: pet?.species },
+        { label: "Sex: ", value: pet?.sex },
     ]
 
     return (
